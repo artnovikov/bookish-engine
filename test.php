@@ -13,3 +13,10 @@ $p2 = new Promise;
 $p2->then(function ($v) use (&$var2) { $var2 = $v; });
 $p2->resolve("Hello, world!");
 var_dump($var2 === "Hello, world!");
+
+$arr3 = [];
+$p3 = new Promise;
+$p3->then(function ($v) use (&$arr3) { $arr3[] = "a"; });
+$p3->then(function ($v) use (&$arr3) { $arr3[] = "b"; });
+$p3->resolve(null);
+var_dump($arr3 === ["a", "b"]);
