@@ -20,3 +20,12 @@ $p3->then(function ($v) use (&$arr3) { $arr3[] = "a"; });
 $p3->then(function ($v) use (&$arr3) { $arr3[] = "b"; });
 $p3->resolve(null);
 var_dump($arr3 === ["a", "b"]);
+
+$arr4 = [];
+$p4 = new Promise;
+$p4->then(function ($v) use (&$arr4) { $arr4[] = "firstname:$v"; });
+$p4->resolve("Nick");
+var_dump($arr4 === ["firstname:Nick"]);
+$p4->resolve("Andrew");
+$p4->then(function ($v) use (&$arr4) { $arr4[] = "late:$v"; });
+var_dump($arr4 === ["firstname:Nick", "late:Nick"]);
