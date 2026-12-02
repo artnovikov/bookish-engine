@@ -8,6 +8,10 @@ class Promise
 
     public function resolve(mixed $v): void
     {
+        if ($this->isFulfilled) {
+            return;
+        }
+
         $this->var = $v;
         $this->isFulfilled = true;
 
